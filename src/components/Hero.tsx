@@ -72,14 +72,20 @@ export default function Hero() {
                     <MdEmail size={24} />
                   </a>
                 </div>
-                {/* Projects Button */}
+
+                {/* Projects and Resume Buttons */}
                 <div className="flex justify-end gap-3">
+                  {/* Projects Button */}
                   <a
                     href="#projects"
-                    className="group inline-flex items-center justify-center gap-3 rounded-lg border border-blue-400/30 bg-blue-500/10 px-7 py-4 text-sm font-semibold text-blue-300 backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-blue-400/60 hover:bg-blue-500/20"
+                    className="group relative isolate inline-flex items-center justify-center gap-3 overflow-hidden rounded-lg border border-blue-400/30 bg-blue-500/10 px-7 py-4 text-sm font-semibold text-blue-300 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/70 hover:bg-blue-500/20 hover:shadow-[0_0_25px_rgba(59,130,246,0.25)]"
                   >
-                    View Projects
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">
+                    {/* Shine Sweep */}
+                    <span className="pointer-events-none absolute inset-0 -translate-x-[150%] skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[150%]" />
+
+                    <span className="relative z-10">View Projects</span>
+
+                    <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-2">
                       →
                     </span>
                   </a>
@@ -89,10 +95,14 @@ export default function Hero() {
                     href="/Vien_CV.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-gray-300 backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-white/40 hover:bg-white/10"
+                    className="group relative isolate inline-flex items-center justify-center gap-3 overflow-hidden rounded-lg border border-white/15 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-gray-300 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.08)]"
                   >
-                    View Resume
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">
+                    {/* Glass Highlight */}
+                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                    <span className="relative z-10">View Resume</span>
+
+                    <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-2">
                       →
                     </span>
                   </a>

@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { BsGithub } from "react-icons/bs";
 
-const projects = [
+export const projects = [
   {
     number: "01",
     title: "LOTMATCH",

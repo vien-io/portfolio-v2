@@ -95,20 +95,21 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
     >
       <div className="mx-auto flex w-full items-center justify-between px-4">
         <div className="flex w-full items-center justify-between md:px-8 md:py-4">
-
-          {/* Logo */}
-          <a
-            href="#hero"
-            className="group pointer-events-auto flex shrink-0 items-center gap-2.5 md:gap-3"
-            onClick={closeMenu}
-          >
-            <div className="h-3 w-3 rounded-full bg-blue-400 shadow-[0_0_15px_rgba(96,165,250,0.9)] transition-transform duration-300 group-hover:scale-125" />
-
-            <span className="text-base font-bold tracking-[0.28em] text-white md:text-lg md:tracking-[0.35em]">
-              VIEN
-            </span>
-          </a>
-
+{/* Logo */}
+<a
+  href="#hero"
+  className="group pointer-events-auto flex shrink-0 items-center"
+  onClick={closeMenu}
+>
+  <span className="text-base font-extrabold tracking-[0.28em] md:text-lg md:tracking-[0.35em]">
+    <span className="text-blue-400 transition-colors duration-300 group-hover:text-blue-300 drop-shadow-[0_0_8px_rgba(96,165,250,0.45)]">
+      VI
+    </span>
+    <span className="text-white transition-colors duration-300 group-hover:text-blue-100">
+      EN
+    </span>
+  </span>
+</a>
           {/* Desktop Navigation */}
           <nav className="pointer-events-auto hidden rounded-full border border-white/10 bg-black/20 px-4 py-1 shadow-[0_0_40px_rgba(255,255,255,0.03)] backdrop-blur-xl md:block">
             <ul className="flex items-center gap-8 px-2">
