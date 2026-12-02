@@ -64,7 +64,7 @@ export default function ScrollProgress() {
 
 
   return (
-    <div className="fixed right-3 top-1/2 z-[100] hidden -translate-y-1/2 flex-col items-end gap-2 md:flex">
+    <div className="fixed right-[max(0.75rem,env(safe-area-inset-right))] top-1/2 z-[100] hidden -translate-y-1/2 flex-col items-end gap-2 lg:flex">
 
       {/* Percentage */}
       <span className="pr-2 font-mono text-[10px] tabular-nums tracking-wider text-blue-400">

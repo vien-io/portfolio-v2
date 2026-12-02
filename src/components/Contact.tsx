@@ -26,9 +26,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-10 px-6 py-40 md:px-12 lg:px-20"
+      className="relative z-10 py-40"
     >
-      <div className="mx-auto w-full max-w-[90rem]">
+      <div className="site-container">
         {/* Header */}
         <div className="mb-24 flex items-end justify-between">
           <div>
@@ -36,7 +36,7 @@ export default function Contact() {
               <span className="text-blue-400">06</span> ——— GET IN TOUCH
             </p>
 
-            <h2 className="max-w-7xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+            <h2 className="text-fluid-display max-w-7xl font-black uppercase text-white">
               Let's build something.
               <br />
               <span className="text-blue-400">Together</span>

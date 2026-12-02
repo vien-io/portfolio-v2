@@ -19,9 +19,9 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen px-6 py-32 md:px-12 lg:px-20"
+      className="relative min-h-screen py-32"
     >
-      <div className="mx-auto w-full max-w-[90rem]">
+      <div className="site-container">
         {/* Header */}
         <div className="mb-20 flex items-end justify-between">
           <div>
@@ -29,7 +29,7 @@ export default function About() {
               <span className="text-blue-400">05</span> ——— ABOUT
             </p>
 
-            <h2 className="max-w-5xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+            <h2 className="text-fluid-display max-w-5xl font-black uppercase text-white">
               Beyond the code.
               <br />
             </h2>

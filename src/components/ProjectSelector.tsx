@@ -45,12 +45,12 @@ export default function ProjectSelector({ onSelect }: ProjectSelectorProps) {
   return (
     <section id="projects" className="relative w-full py-24 md:py-36">
       {/* Section Heading */}
-      <div className="mx-55 mb-16 md:mb-24">
-        <p className="mb-5 text-sm font-medium tracking-[0.35em] text-white/50">
+      <div className="mx-auto mb-16 w-full max-w-[90rem] px-6 md:mb-24 md:px-12 lg:px-20 xl:mx-55 xl:max-w-none xl:px-0">
+        <p className="mb-5 text-sm font-medium tracking-[0.18em] text-white/50 sm:tracking-[0.35em]">
           <span className="text-blue-400">02</span> ——— SELECTED WORK
         </p>
 
-        <h2 className="max-w-5xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+        <h2 className="text-fluid-display max-w-5xl font-black uppercase text-white">
           Featured Projects
           <br />
           <span className="text-white/30">& Applications</span>

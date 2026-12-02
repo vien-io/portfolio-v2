@@ -52,9 +52,9 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative z-10 px-6 py-32 md:px-12 lg:px-20"
+      className="relative z-10 py-32"
     >
-      <div className="mx-auto w-full max-w-[90rem]">
+      <div className="site-container">
         {/* Header */}
         <div className="mb-20 flex items-end justify-between">
           <div>
@@ -62,7 +62,7 @@ export default function Experience() {
               <span className="text-blue-400">04</span> ——— EXPERIENCE
             </p>
 
-            <h2 className="max-w-5xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+            <h2 className="text-fluid-display max-w-5xl font-black uppercase text-white">
               Where I've built.
               <br />
             </h2>

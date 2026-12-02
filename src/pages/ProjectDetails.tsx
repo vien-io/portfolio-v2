@@ -72,8 +72,8 @@ export default function ProjectDetails() {
   }, [activeImage]);
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-white">
-      <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 lg:px-20">
+    <main className="min-h-screen min-w-0 overflow-x-clip bg-zinc-950 text-white">
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-6 py-12 md:px-12 lg:px-20">
         {/* Back navigation */}
         <Link
           to="/#projects"

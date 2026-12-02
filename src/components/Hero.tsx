@@ -14,7 +14,7 @@ export default function Hero() {
       <MouseDots />
 
       {/* top stuff  */}
-      <div className="h-full flex flex-col justify-between pt-28 pb-24 md:items-center mx-60">
+      <div className="flex h-full min-w-0 flex-col justify-between px-6 pb-24 pt-28 md:items-center md:px-12 lg:mx-60 lg:px-0">
         <div className="w-full mb-10 flex flex-wrap items-center justify-between gap-4">
           <p className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-3 pr-4 text-sm text-gray-300 backdrop-blur-md">
             <span
@@ -31,14 +31,14 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="mx-auto w-full max-w-[1700px] px-5 md:px-8">
-          <div className="">
-            <AnimatedName className="font-sans text-[8rem] font-black" />
+        <div className="mx-auto w-full min-w-0 max-w-[1700px] px-0 sm:px-5 lg:px-8">
+          <div className="min-w-0">
+            <AnimatedName className="font-sans text-[clamp(3rem,11vw,6rem)] font-black lg:text-[8rem]" />
 
             <TypingText />
 
-            <div className="flex w-full gap-20 justify-between">
-              <p className="flex-2 mt-6 text-gray-400 leading-8">
+            <div className="flex w-full min-w-0 flex-col gap-10 lg:flex-row lg:justify-between lg:gap-20">
+              <p className="mt-6 min-w-0 text-gray-400 leading-8 lg:flex-[2]">
                 I build web applications, APIs, and data-driven systems with
                 React, Laravel, Node.js, and PostgreSQL, with experience in
                 authentication, database design, and production-ready systems. I
@@ -46,7 +46,7 @@ export default function Hero() {
                 Three Fiber.
               </p>
 
-              <div className="flex flex-1 flex-col justify-end gap-4">
+              <div className="flex w-full min-w-0 flex-col gap-4 lg:w-auto lg:flex-1 lg:justify-end">
                 {/* Social Links */}
                 <div className="flex items-center justify-end gap-5 md:ml-3">
                   <a
@@ -75,7 +75,7 @@ export default function Hero() {
                 </div>
 
                 {/* Projects and Resume Buttons */}
-                <div className="flex justify-end gap-3">
+                <div className="flex flex-wrap justify-end gap-3">
                   {/* Projects Button */}
                   <a
                     href="#projects"

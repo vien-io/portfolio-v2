@@ -103,9 +103,9 @@ export default function Projects({ onGalleryOpen }: ProjectsProps) {
   return (
     <section
       id="projects"
-      className="relative z-10 px-6 py-32 md:px-12 lg:px-20"
+      className="relative z-10 py-32"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="site-container">
         {/* Section heading */}
         <div className="mb-20 flex items-end justify-between">
           <div>

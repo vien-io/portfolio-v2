@@ -13,7 +13,7 @@ export default function Home() {
   // const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
   return (
-    <main className="relative overflow-x-hidden bg-zinc-950 text-white">
+    <main className="relative min-w-0 overflow-x-clip bg-zinc-950 text-white">
       <ScrollProgress />
 
       <div className="relative z-10">

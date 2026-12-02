@@ -1,4 +1,3 @@
-
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -14,7 +13,7 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
 
   // Close mobile menu when switching to desktop
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)");
+    const media = window.matchMedia("(min-width: 1024px)");
 
     const closeOnDesktop = () => {
       if (media.matches) {
@@ -85,45 +84,67 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  return (
-    <header
-      className={`fixed inset-x-0 top-3 z-50 transition-all duration-300 md:top-6 ${
-        isHidden
-          ? "pointer-events-none -translate-y-8 opacity-0"
-          : "translate-y-0 opacity-100"
-      }`}
-    >
-      <div className="mx-auto flex w-full items-center justify-between px-4">
-        <div className="flex w-full items-center justify-between md:px-8 md:py-4">
-{/* Logo */}
-<a
-  href="#hero"
-  className="group pointer-events-auto flex shrink-0 items-center"
-  onClick={closeMenu}
->
-  <span className="text-base font-extrabold tracking-[0.28em] md:text-lg md:tracking-[0.35em]">
-    <span className="text-blue-400 transition-colors duration-300 group-hover:text-blue-300 drop-shadow-[0_0_8px_rgba(96,165,250,0.45)]">
-      VI
-    </span>
-    <span className="text-white transition-colors duration-300 group-hover:text-blue-100">
-      EN
-    </span>
-  </span>
-</a>
-          {/* Desktop Navigation */}
-          <nav className="pointer-events-auto hidden rounded-full border border-white/10 bg-black/20 px-4 py-1 shadow-[0_0_40px_rgba(255,255,255,0.03)] backdrop-blur-xl md:block">
-            <ul className="flex items-center gap-8 px-2">
-              {links.map((link) => {
-                const isActive = activeSection === link.toLowerCase();
+  useEffect(() => {
+    if (!isMenuOpen) return;
 
-                return (
-                  <li key={link}>
-                    <a
-                      href={`#${link.toLowerCase()}`}
-                      aria-current={isActive ? "location" : undefined}
-                      className={`
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
+  return (
+    <header className="fixed inset-x-0 z-50 top-[max(0.75rem,env(safe-area-inset-top))] md:top-[max(1.5rem,env(safe-area-inset-top))]">
+      {isMenuOpen && (
+        <button
+          type="button"
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          aria-label="Close navigation menu"
+          onClick={closeMenu}
+        />
+      )}
+
+      <div
+        className={`relative z-50 transition-all duration-300 ${
+          isHidden
+            ? "pointer-events-none -translate-y-8 opacity-0"
+            : "translate-y-0 opacity-100"
+        }`}
+      >
+        <div className="mx-[5rem]">
+          <div className="flex w-full items-center justify-between lg:py-4">
+            {/* Logo */}
+            <a
+              href="#hero"
+              className="group pointer-events-auto flex shrink-0 items-center"
+              onClick={closeMenu}
+            >
+              <span className="text-base font-extrabold tracking-[0.2em] sm:tracking-[0.28em] md:text-lg md:tracking-[0.35em]">
+                <span className="text-blue-400 transition-colors duration-300 group-hover:text-blue-300 drop-shadow-[0_0_8px_rgba(96,165,250,0.45)]">
+                  VI
+                </span>
+                <span className="text-white transition-colors duration-300 group-hover:text-blue-100">
+                  EN
+                </span>
+              </span>
+            </a>
+            {/* Desktop Navigation */}
+            <nav className="pointer-events-auto hidden max-w-full rounded-full border border-white/10 bg-black/20 px-3 py-1 shadow-[0_0_40px_rgba(255,255,255,0.03)] backdrop-blur-xl lg:block xl:px-4">
+              <ul className="flex items-center gap-4 px-1 xl:gap-8 xl:px-2">
+                {links.map((link) => {
+                  const isActive = activeSection === link.toLowerCase();
+
+                  return (
+                    <li key={link}>
+                      <a
+                        href={`#${link.toLowerCase()}`}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`
                         relative inline-block py-2
-                        text-xs uppercase tracking-[0.25em]
+                        text-xs uppercase tracking-[0.16em] xl:tracking-[0.25em]
                         transition-all duration-200 ease-out
                         hover:-translate-y-0.5 hover:text-white
 
@@ -138,48 +159,48 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
                             : "text-gray-500 after:w-0 hover:after:w-[calc(100%-1rem)]"
                         }
                       `}
-                    >
-                      {link}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                      >
+                        {link}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/80 transition hover:border-white/25 hover:text-white md:hidden"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={
-              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            onClick={() => setIsMenuOpen((open) => !open)}
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/80 transition hover:border-white/25 hover:text-white lg:hidden"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={
+                isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div
-          id="mobile-nav-menu"
-          className="pointer-events-auto mx-4 mt-3 overflow-hidden rounded-3xl border border-white/10 bg-black/80 shadow-2xl backdrop-blur-xl md:hidden"
-        >
-          <nav>
-            <ul>
-              {links.map((link) => {
-                const isActive = activeSection === link.toLowerCase();
+        {isMenuOpen && (
+          <div className="site-container lg:hidden">
+            <div
+              id="mobile-nav-menu"
+              className="pointer-events-auto mt-3 max-h-[min(70dvh,28rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-black/80 shadow-2xl backdrop-blur-xl"
+            >
+              <nav>
+                <ul>
+                  {links.map((link) => {
+                    const isActive = activeSection === link.toLowerCase();
 
-                return (
-                  <li key={link}>
-                    <a
-                      href={`#${link.toLowerCase()}`}
-                      aria-current={isActive ? "location" : undefined}
-                      className={`
+                    return (
+                      <li key={link}>
+                        <a
+                          href={`#${link.toLowerCase()}`}
+                          aria-current={isActive ? "location" : undefined}
+                          className={`
                         block border-b border-white/10 px-5 py-4
                         text-sm uppercase tracking-[0.2em]
                         transition duration-200 last:border-b-0
@@ -189,23 +210,25 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
                             : "text-gray-300 hover:bg-white/5 hover:text-white"
                         }
                       `}
-                      onClick={closeMenu}
-                    >
-                      <span className="flex items-center justify-between">
-                        {link}
+                          onClick={closeMenu}
+                        >
+                          <span className="flex items-center justify-between">
+                            {link}
 
-                        {isActive && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.9)]" />
-                        )}
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
-      )}
+                            {isActive && (
+                              <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.9)]" />
+                            )}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 }
