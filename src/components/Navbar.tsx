@@ -114,7 +114,7 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
             : "translate-y-0 opacity-100"
         }`}
       >
-        <div className="mx-[5rem]">
+        <div className="mx-[2rem] lg:mx-[5rem]">
           <div className="flex w-full items-center justify-between lg:py-4">
             {/* Logo */}
             <a
