@@ -62,7 +62,6 @@ export default function ScrollProgress() {
     };
   }, []);
 
-  const current = sections[activeSection];
 
   return (
     <div className="fixed right-3 top-1/2 z-[100] hidden -translate-y-1/2 flex-col items-end gap-2 md:flex">
