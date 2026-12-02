@@ -185,7 +185,7 @@ export default function Navbar({ isHidden = false }: NavbarProps) {
         </div>
 
         {isMenuOpen && (
-          <div className="site-container lg:hidden">
+          <div className="mx-[5rem]">
             <div
               id="mobile-nav-menu"
               className="pointer-events-auto mt-3 max-h-[min(70dvh,28rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-black/80 shadow-2xl backdrop-blur-xl"
