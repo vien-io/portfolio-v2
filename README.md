@@ -1,6 +1,6 @@
 # Vienry Omania — Portfolio
 
-Personal portfolio site for **Vienry Omania**, a junior full-stack developer focused on backend systems, APIs, and database-driven applications—with interactive 3D visuals built using React Three Fiber and custom GLSL shaders.
+Personal portfolio site for **Vienry Omania**, a full-stack developer focused on backend systems, APIs, and database-driven applications—with interactive 3D visuals built using React Three Fiber and custom GLSL shaders.
 
 Repository: [github.com/vien-io/Portfolio](https://github.com/vien-io/Portfolio)
 
