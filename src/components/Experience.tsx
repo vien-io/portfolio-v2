@@ -54,16 +54,17 @@ export default function Experience() {
       id="experience"
       className="relative z-10 px-6 py-32 md:px-12 lg:px-20"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto w-full max-w-[90rem]">
         {/* Header */}
         <div className="mb-20 flex items-end justify-between">
           <div>
-            <p className="mb-5 text-xs uppercase tracking-[0.35em] text-blue-400">
-              Experience
+            <p className="mb-5 text-sm font-medium tracking-[0.35em] text-white/50">
+              <span className="text-blue-400">04</span> ——— EXPERIENCE
             </p>
 
-            <h2 className="text-4xl font-bold tracking-tight text-white md:text-6xl">
+            <h2 className="max-w-5xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
               Where I've built.
+              <br />
             </h2>
           </div>
 
@@ -71,7 +72,6 @@ export default function Experience() {
             04 / 06
           </span>
         </div>
-
         {/* Experience list */}
         <div className="border-t border-white/15">
           {experiences.map((experience, index) => (

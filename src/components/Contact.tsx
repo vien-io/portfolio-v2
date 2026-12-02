@@ -28,37 +28,28 @@ export default function Contact() {
       id="contact"
       className="relative z-10 px-6 py-40 md:px-12 lg:px-20"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto w-full max-w-[90rem]">
         {/* Header */}
-        <div className="mb-24 flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.35em] text-blue-400">
-            Get in touch
-          </p>
+        <div className="mb-24 flex items-end justify-between">
+          <div>
+            <p className="mb-5 text-sm font-medium tracking-[0.35em] text-white/50">
+              <span className="text-blue-400">06</span> ——— GET IN TOUCH
+            </p>
 
-          <p className="font-mono text-[10px] tracking-[0.25em] text-white/35">
+            <h2 className="max-w-7xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+              Let's build something.
+              <br />
+              <span className="text-blue-400">Together</span>
+            </h2>
+          </div>
+
+          <span className="hidden font-mono text-[10px] tracking-[0.25em] text-white/30 md:block">
             06 / 06
-          </p>
+          </span>
         </div>
 
         {/* Hero */}
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-[1fr_0.4fr] lg:gap-24">
-          {/* Heading */}
-          <div>
-            <h2 className="max-w-5xl text-5xl font-bold leading-[0.95] tracking-tight text-white md:text-7xl lg:text-8xl">
-              Let's build
-              <br />
-              something <span className="text-blue-400">together.</span>
-            </h2>
-
-            <div className="mt-12 flex items-center gap-4">
-              <div className="h-px w-16 bg-blue-400" />
-
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
-                Open to opportunities
-              </span>
-            </div>
-          </div>
-
           {/* Availability */}
           <div className="self-end">
             <div className="border-t border-white/15 pt-5">

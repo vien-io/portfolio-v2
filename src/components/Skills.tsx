@@ -42,36 +42,17 @@ const skillGroups = [
   {
     number: "04",
     title: "Graphics",
-    skills: [
-      "Three.js",
-      "React Three Fiber",
-      "GLSL",
-      "Blender",
-    ],
+    skills: ["Three.js", "React Three Fiber", "GLSL", "Blender"],
   },
   {
     number: "05",
     title: "Mobile",
-    skills: [
-      "Kotlin",
-      "Jetpack Compose",
-      "Room",
-      "WorkManager",
-      "Supabase",
-    ],
+    skills: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "Supabase"],
   },
   {
     number: "06",
     title: "DevOps & Tools",
-    skills: [
-      "Docker",
-      "Git",
-      "Linux",
-      "Bash",
-      "Apache",
-      "Render",
-      "Postman",
-    ],
+    skills: ["Docker", "Git", "Linux", "Bash", "Apache", "Render", "Postman"],
   },
 ];
 
@@ -79,20 +60,17 @@ export default function Skills() {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   return (
-    <section
-      id="skills"
-      className="relative z-10 px-6 py-32 md:px-12 lg:px-20"
-    >
-      <div className="mx-auto w-full max-w-7xl">
+    <section id="skills" className="relative z-10 px-6 py-32 md:px-12 lg:px-20">
+      <div className="mx-auto w-full max-w-[90rem]">
         {/* Header */}
         <div className="mb-20 flex items-end justify-between">
           <div>
-            <p className="mb-5 text-xs uppercase tracking-[0.35em] text-blue-400">
-              Technologies
+            <p className="mb-5 text-sm font-medium tracking-[0.35em] text-white/50">
+              <span className="text-blue-400">03</span> ——— TECHNOLOGIES
             </p>
-
-            <h2 className="text-4xl font-bold tracking-tight text-white md:text-6xl">
+            <h2 className="max-w-5xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
               Tools I build with.
+              <br />
             </h2>
           </div>
 
@@ -105,7 +83,7 @@ export default function Skills() {
         <div className="border-t border-white/15 pointer-events-auto">
           {skillGroups.map((group) => {
             const groupHasHoveredSkill = group.skills.some(
-              (skill) => skill === hoveredSkill
+              (skill) => skill === hoveredSkill,
             );
 
             return (
@@ -175,8 +153,7 @@ export default function Skills() {
                   {group.skills.map((skill) => {
                     const isHovered = hoveredSkill === skill;
 
-                    const isDimmed =
-                      groupHasHoveredSkill && !isHovered;
+                    const isDimmed = groupHasHoveredSkill && !isHovered;
 
                     return (
                       <button
@@ -189,16 +166,8 @@ export default function Skills() {
                           flex items-center gap-2
                           text-base font-light
                           transition-all duration-300
-                          ${
-                            isDimmed
-                              ? "text-white/20"
-                              : "text-white/70"
-                          }
-                          ${
-                            isHovered
-                              ? "text-white"
-                              : ""
-                          }
+                          ${isDimmed ? "text-white/20" : "text-white/70"}
+                          ${isHovered ? "text-white" : ""}
                         `}
                       >
                         {/* Skill name */}
@@ -243,11 +212,7 @@ export default function Skills() {
                             -z-10 rounded-full
                             bg-blue-400/10 blur-xl
                             transition-opacity duration-300
-                            ${
-                              isHovered
-                                ? "opacity-100"
-                                : "opacity-0"
-                            }
+                            ${isHovered ? "opacity-100" : "opacity-0"}
                           `}
                         />
                       </button>

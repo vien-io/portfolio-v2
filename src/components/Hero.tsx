@@ -3,6 +3,7 @@ import { LiaLinkedin } from "react-icons/lia";
 import { MdEmail } from "react-icons/md";
 import MouseDots from "./MouseDots";
 import TypingText from "./TypingText";
+import AnimatedName from "./AnimatedName";
 
 export default function Hero() {
   return (
@@ -32,7 +33,7 @@ export default function Hero() {
 
         <div className="mx-auto w-full max-w-[1700px] px-5 md:px-8">
           <div className="">
-            <h1 className="font-sans text-[8rem] font-black">Vienry Omania</h1>
+            <AnimatedName className="font-sans text-[8rem] font-black" />
 
             <TypingText />
 

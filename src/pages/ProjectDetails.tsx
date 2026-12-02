@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import { BsGithub } from "react-icons/bs";
 import { projects } from "../components/Projects";
-import Contact from "../components/Contact";
 
 export default function ProjectDetails() {
   const { projectId } = useParams();
@@ -301,8 +300,6 @@ export default function ProjectDetails() {
             ))}
           </div>
         </section>
-
-        <Contact />
       </div>
 
       {/* Lightbox */}

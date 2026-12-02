@@ -19,18 +19,25 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen px-8 py-32 md:px-12 lg:px-20"
+      className="relative min-h-screen px-6 py-32 md:px-12 lg:px-20"
     >
-      <div className="mx-auto w-full max-w-7xl">
-        {/* Top metadata */}
-        <div className="mb-20 flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.35em] text-blue-400">
-            About
-          </p>
+      <div className="mx-auto w-full max-w-[90rem]">
+        {/* Header */}
+        <div className="mb-20 flex items-end justify-between">
+          <div>
+            <p className="mb-5 text-sm font-medium tracking-[0.35em] text-white/50">
+              <span className="text-blue-400">05</span> ——— ABOUT
+            </p>
 
-          <p className="font-mono text-[10px] tracking-[0.25em] text-white/20">
+            <h2 className="max-w-5xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+              Beyond the code.
+              <br />
+            </h2>
+          </div>
+
+          <span className="hidden font-mono text-[10px] tracking-[0.25em] text-white/30 md:block">
             05 / 06
-          </p>
+          </span>
         </div>
 
         {/* Main */}
@@ -39,12 +46,12 @@ export default function About() {
           <div>
             <h2
               className="
-    min-h-[4.5em]
-    max-w-3xl
-    text-5xl font-bold leading-[1.05] tracking-tight text-white
-    md:text-6xl
-    lg:text-7xl
-  "
+                min-h-[4.5em]
+                max-w-3xl
+                text-2xl leading-[1.05] tracking-tight text-white
+                md:text-6xl
+                lg:text-7xl
+              "
             >
               <Typewriter
                 text={"Building reliable systems\nand interactive experiences."}
