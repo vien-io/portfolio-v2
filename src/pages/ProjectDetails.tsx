@@ -6,6 +6,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Clock,
 } from "lucide-react";
 import { BsGithub } from "react-icons/bs";
 import { projects } from "../components/Projects";
@@ -229,16 +230,19 @@ export default function ProjectDetails() {
                 {project.status}
               </p>
             )}
-
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-5">
               {project.live && (
                 <a
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-white transition hover:text-white/60"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#06EBB6] px-6 py-3 text-sm font-semibold text-[#061C19] shadow-[0_0_20px_rgba(6,235,182,0.15)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#36F5C5] hover:shadow-[0_0_30px_rgba(6,235,182,0.35)]"
                 >
-                  Live Demo <ArrowUpRight size={15} />
+                  Live Demo
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </a>
               )}
 
@@ -253,6 +257,13 @@ export default function ProjectDetails() {
                 </a>
               )}
             </div>
+
+            {project.live && (
+              <p className="mt-3 flex items-center gap-4 text-xs text-white/40">
+                <Clock size={28} />
+                Demo may take 30–60 seconds to start due to server inactivity.
+              </p>
+            )}
           </aside>
         </section>
 
